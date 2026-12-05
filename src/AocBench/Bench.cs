@@ -45,7 +45,7 @@ public static class Bench
 
     private static int Solve(Func<ISolver> factory, string[] args)
     {
-        string input = args.Length > 0 ? ReadInput(args[0]) : Normalize(Console.In.ReadToEnd());
+        string input = args.Length > 0 ? ReadInput(args[0]) : NormalizeInput(Console.In.ReadToEnd());
         Console.WriteLine(factory().Solve(input));
         return ExitOk;
     }
@@ -137,10 +137,14 @@ public static class Bench
     private static string ReadInput(string path)
     {
         if (!File.Exists(path)) throw new UsageException($"Input file not found: {path}");
-        return Normalize(File.ReadAllText(path));
+        return NormalizeInput(File.ReadAllText(path));
     }
 
-    private static string Normalize(string input) => input.Replace("\r\n", "\n");
+    /// <summary>
+    /// The form every solution gets its input in, here and on the portal: "\n" line endings and no newline
+    /// at the end, so splitting on "\n" gives no empty last line.
+    /// </summary>
+    public static string NormalizeInput(string input) => input.Replace("\r\n", "\n").TrimEnd('\n');
 
     private static Func<ISolver> FindSolver(Assembly assembly)
     {

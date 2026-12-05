@@ -30,8 +30,8 @@ Mappen `solutions/` er med i `.gitignore`, så inputene dine blir ikke sjekket i
 
 - Nøyaktig én klasse implementerer `AocBench.ISolver`, med en offentlig konstruktør uten parametre.
 - `Solve(string input)` får hele inputen som tekst og returnerer svaret som tekst.
-- Inputen er uendret fra nedlastingen, med avsluttende linjeskift. Linjeskift er alltid `\n`.
-  `input.Split('\n')` gir derfor en tom streng til slutt.
+- Inputen har alltid `\n` som linjeskift og aldri noe linjeskift til slutt, så `input.Split('\n')`
+  gir ingen tom linje på slutten. Det gjelder både her og på portalen.
 - Del 1 og del 2 er to separate løsninger.
 - Løsningen må gi samme svar hver gang den kalles. Den kalles tusenvis av ganger i samme
   prosess, så ikke husk noe i statiske felt.

@@ -10,8 +10,8 @@ public interface ISolver
     /// Solves one puzzle part.
     /// </summary>
     /// <param name="input">
-    /// The full puzzle input exactly as downloaded, including the trailing
-    /// newline. Line endings are always "\n".
+    /// The full puzzle input. Line endings are always "\n", and there is no
+    /// newline at the end.
     /// </param>
     /// <returns>The answer, as it would be typed into the answer box.</returns>
     string Solve(string input);
