@@ -142,9 +142,22 @@ public static class Bench
 
     /// <summary>
     /// The form every solution gets its input in, here and on the portal: "\n" line endings and no newline
-    /// at the end, so splitting on "\n" gives no empty last line.
+    /// or blank lines at the end, so splitting on "\n" gives no empty last line. Spaces at the end of the
+    /// last line with something on it are kept: they can be part of a grid.
     /// </summary>
-    public static string NormalizeInput(string input) => input.Replace("\r\n", "\n").TrimEnd('\n');
+    public static string NormalizeInput(string input)
+    {
+        input = input.Replace("\r\n", "\n");
+        int end = input.Length;
+        while (true)
+        {
+            int lineStart = end == 0 ? 0 : input.LastIndexOf('\n', end - 1) + 1;
+            if (!input.AsSpan(lineStart, end - lineStart).IsWhiteSpace()) break;
+            if (lineStart == 0) return "";
+            end = lineStart - 1; // drop the blank line and the newline before it
+        }
+        return input[..end];
+    }
 
     private static Func<ISolver> FindSolver(Assembly assembly)
     {
