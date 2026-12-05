@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- All build settings are fixed in build/Solution.props. Leave this file as it is. -->
+  <Import Project="$(AocBenchRoot)build/Solution.props" />
+</Project>

@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Repo root, with trailing slash. Solution projects use it to find build/Solution.props. -->
+    <AocBenchRoot>$(MSBuildThisFileDirectory)</AocBenchRoot>
+  </PropertyGroup>
+</Project>
